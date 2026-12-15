@@ -11,3 +11,12 @@
   boundaries, negative amounts, decimal rounding edge cases (`99.995` → `100.00`),
   zero, and combinations of all the format options. 28 unit tests in total. Lint, typecheck, test
   and build all pass.
+- Number-to-words (`amountInWordsEnglish`): spells out a taka amount in English using South Asian
+  (lakh/crore) naming rather than million/billion, e.g. `amountInWordsEnglish(1234567.89)` →
+  "Twelve Lakh Thirty Four Thousand Five Hundred Sixty Seven Taka and Eighty Nine Poisha". Handles
+  zero, negative amounts ("Minus ..."), a poisha phrase only when poisha is actually non-zero
+  after rounding to 2 decimals, and amounts up to just under 100 Kharab (`MAX_SPELLABLE_AMOUNT`,
+  throws a clear error beyond that). 18 new unit tests, including the worked README example,
+  every lakh/crore/thousand boundary, a middle group of zero ("One Lakh One Hundred Taka"), and
+  poisha rounding. Lint, typecheck, test (52/52) and build all pass. Bangla word output
+  (`amountInWordsBangla`) is next.

@@ -20,8 +20,10 @@ cover it correctly for `bn-BD`. `taka` is a small, dependency-free library that 
   (০-৯), leaving everything else untouched.
 - `groupSouthAsian(digits)` — the low-level digit-grouping function `formatTaka` is built on, for
   anyone who needs the grouping without the rest of the formatting.
-- Writing an amount out in words (`amountInWordsEnglish` / `amountInWordsBangla`) is planned —
-  see [ROADMAP.md](./ROADMAP.md) for progress; not implemented yet.
+- `amountInWordsEnglish(amount)` — spells out a taka amount in English words, lakh/crore-style
+  (not million/billion), the way a Bangladeshi invoice or cheque would write it.
+- `amountInWordsBangla()` — the same amount spelled out in Bangla words — planned, see
+  [ROADMAP.md](./ROADMAP.md); not implemented yet.
 
 ## Install
 
@@ -35,7 +37,7 @@ npm install taka
 ## Usage
 
 ```ts
-import { formatTaka, toBanglaDigits } from "taka";
+import { formatTaka, toBanglaDigits, amountInWordsEnglish } from "taka";
 
 formatTaka(1234567.5);                       // "৳12,34,567.50"
 formatTaka(500);                             // "৳500.00"
@@ -47,6 +49,11 @@ formatTaka(1500, { symbol: false });         // "1,500.00"
 formatTaka(1500, { banglaDigits: true });    // "৳১,৫০০.০০"
 
 toBanglaDigits("৳1,23,456.78");              // "৳১,২৩,৪৫৬.৭৮"
+
+amountInWordsEnglish(1234567.89);
+// "Twelve Lakh Thirty Four Thousand Five Hundred Sixty Seven Taka and Eighty Nine Poisha"
+amountInWordsEnglish(100000);                // "One Lakh Taka"
+amountInWordsEnglish(-42.5);                 // "Minus Forty Two Taka and Fifty Poisha"
 ```
 
 ## Stack

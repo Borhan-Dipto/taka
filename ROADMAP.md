@@ -21,10 +21,11 @@ Rules for every step:
       Bangla-digit rendering
 
 ## Phase 2 — Number to words
-- [ ] `amountInWordsEnglish()` — e.g. "Twelve Lakh Thirty Four Thousand Five Hundred Sixty Seven
+- [x] `amountInWordsEnglish()` — e.g. "Twelve Lakh Thirty Four Thousand Five Hundred Sixty Seven
       Taka and Eighty Nine Poisha", using lakh/crore naming (not million/billion)
 - [ ] `amountInWordsBangla()` — the same amount spelled out in Bangla words ("টাকা" / "পয়সা")
-- [ ] Edge cases for both: zero, exactly one taka, no poisha, negative amounts, crore-plus amounts
+- [ ] Edge cases for Bangla words: zero, exactly one taka, no poisha, negative amounts,
+      crore-plus amounts (English already covers all of these — see `words-en.test.ts`)
 
 ## Phase 3 — Launch
 - [ ] Full README with every function's real usage examples (formatting is done; update again

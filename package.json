@@ -1,0 +1,53 @@
+{
+  "name": "taka",
+  "version": "0.1.0",
+  "description": "Format Bangladeshi taka amounts and write them out in words, in Bangla and English — South Asian (lakh/crore) grouping, not thousand/million.",
+  "license": "MIT",
+  "author": "Borhan Dipto",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "keywords": [
+    "taka",
+    "bangladesh",
+    "bdt",
+    "currency",
+    "bangla",
+    "number-to-words",
+    "lakh",
+    "crore"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Borhan-Dipto/taka.git"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "eslint": "^9.17.0",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.1",
+    "vitest": "^3.2.7"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
